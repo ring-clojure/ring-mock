@@ -127,7 +127,12 @@
     (is (= (-> {}
                (query-string {:a "b"})
                (query-string {:c "d"}))
-           {:query-string "c=d"}))))
+           {:query-string "c=d"})))
+  (testing "empty params is the same as nil, e.g no query string"
+    (is (= (:query-string (request :get "/" nil))
+           (:query-string (request :get "/" {}))
+           nil))))
+
 
 (deftest test-body
   (testing "string body"
