@@ -47,7 +47,7 @@
 
 (defn- combined-query [request params]
   (let [query (:query-string request)]
-    (when (or query params)
+    (when (or query (not-empty params))
       (string/join "&"
         (remove string/blank?
                 [query (encode-params params)])))))
